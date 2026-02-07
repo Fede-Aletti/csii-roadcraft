@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 25% 8%;
+    --foreground: 195 100% 85%;
+    --card: 220 25% 10%;
+    --card-foreground: 195 100% 85%;
+    --popover: 220 25% 10%;
+    --popover-foreground: 195 100% 85%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 220 25% 8%;
+    --secondary: 220 20% 15%;
+    --secondary-foreground: 195 100% 85%;
+    --muted: 220 20% 15%;
+    --muted-foreground: 195 30% 60%;
+    --accent: 195 100% 50%;
+    --accent-foreground: 220 25% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 195 50% 25%;
+    --input: 220 20% 15%;
+    --ring: 195 100% 50%;
+    --radius: 0.5rem;
+    
+    /* Blueprint specific colors */
+    --blueprint-bg: 220 30% 8%;
+    --blueprint-grid: 195 60% 20%;
+    --blueprint-line: 195 100% 50%;
+    --blueprint-line-dim: 195 50% 30%;
+    --blueprint-highlight: 45 100% 60%;
+    
+    /* Road type colors */
+    --road-highway: 0 80% 55%;
+    --road-arterial: 45 100% 55%;
+    --road-collector: 195 100% 50%;
+    --road-street: 0 0% 75%;
+    --road-pedestrian: 120 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html, body, #root {
+    @apply h-full w-full overflow-hidden;
+  }
+  
+  body {
+    @apply bg-[hsl(var(--blueprint-bg))] text-[hsl(var(--foreground))] antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Blueprint grid pattern */
+.blueprint-grid {
+  background-image: 
+    linear-gradient(to right, hsl(var(--blueprint-grid)) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--blueprint-grid)) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--blueprint-bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--blueprint-grid));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--blueprint-line));
+}
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: rgba(15, 23, 35, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border));
+}
+
+/* Road type indicators */
+.road-indicator {
+  @apply w-8 h-1.5 rounded-full;
+}
+
+.road-highway { background: hsl(var(--road-highway)); }
+.road-arterial { background: hsl(var(--road-arterial)); }
+.road-collector { background: hsl(var(--road-collector)); }
+.road-street { background: hsl(var(--road-street)); }
+.road-pedestrian { background: hsl(var(--road-pedestrian)); }
+
+/* Button animations */
+.btn-tool {
+  @apply relative overflow-hidden transition-all duration-200;
+}
+
+.btn-tool::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full transition-transform duration-300;
+}
+
+.btn-tool:hover::before {
+  @apply translate-x-full;
+}
+
+.btn-tool.active {
+  @apply ring-2 ring-[hsl(var(--primary))] bg-[hsl(var(--primary))]/20;
+}
+
+/* Canvas container */
+.canvas-container {
+  @apply relative w-full h-full;
+  background: radial-gradient(ellipse at center, hsl(220, 25%, 12%) 0%, hsl(220, 30%, 8%) 100%);
+}
+
+/* Loading animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px hsl(var(--primary) / 0.6);
+  }
+}
+
+.loading-pulse {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute px-2 py-1 text-xs bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded shadow-lg pointer-events-none opacity-0 transition-opacity duration-200;
+}
+
+.tooltip-visible {
+  @apply opacity-100;
+}
